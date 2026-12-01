@@ -68,7 +68,7 @@ Once archivists have stronger pathways for delivering digital objects through ar
      aria-label="Open the first image in Diagram 1 at full size">
     <img id="diagram-1-access_management1"
          src="img/access_vs_management1.png" width="262" height="322"
-         alt=""
+         alt="A diagram showing a 1:1 relationship between an archival component and a digital object governed by DadoCM."
          class="img-fluid p-4">
   </a>
 
@@ -76,7 +76,7 @@ Once archivists have stronger pathways for delivering digital objects through ar
      aria-label="Open the second image in Diagram 1 at full size">
     <img id="diagram-1-access_management2"
          src="img/access_vs_management2.png" width="552" height="322"
-         alt=""
+         alt="A diagram showing an archival component related to 2 digital objects. One digital object is governed by DadoCM and the other is not."
          class="img-fluid p-4">
   </a>
 
