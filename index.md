@@ -102,7 +102,7 @@ Once archivists have stronger pathways for delivering digital objects through ar
 
 ### 1. Archival description is structured as a graph of related components
 
-Archival description has traditionally been presented in a hierarchical tree structure of related parent, sibling, and child elements, like collections, series, files, and items. A graph structure keeps this hierarchy but adds another dimension, where additional access points, such as creator agents or common forms are also connected. Users can not only navigate between components like from a series to a file, but from a component to a creator agent to another component, potentially within another collection or housed at another repository. This structure draws on linked data approaches and prior work such as the [Records in Contexts Conceptual Model (RiC-CM)](https://www.ica.org/ica-network/expert-groups/egad/records-in-contexts-conceptual-model/), but DadoCM does not require or necessarily expect implementations to support linked data, and linked data is not the only method of implementing these relationships.
+Archival description has traditionally been presented in a hierarchical tree structure of related parent, sibling, and child elements, like collections, series, files, and items. A graph structure keeps this hierarchy but adds another dimension, where additional access points, such as creator agents or common forms are also connected. Users can not only navigate between components like from a series to a file, but from a component to a creator agent to another component, potentially within another collection or housed at another repository. This structure draws on linked data approaches and prior work such as the Records in Contexts Conceptual Model (RiC-CM)[^2], but DadoCM does not require or necessarily expect implementations to support linked data, and linked data is not the only method of implementing these relationships.
 
 #### Diagram 2
 
@@ -136,7 +136,7 @@ Yet, since archival components can be aggregates, digital objects can be a manif
 
 This sets a clear distinction between the archival component, which carries descriptive metadata, and the digital object which is concerned with the technical challenges of structuring and delivering digital content. This simplicity also supports usability by allowing an archival component, digital object record, and digital object to be easily collapsed into one view for users.
 
-Using the [Portland Common Data Model (PCDM)](https://pcdm.org/) for comparison. While Digital Asset Management Systems (DAMS) consider a “digital object” as descriptive record, DadoCM envisions archival components to take that role, thus maintaining its descriptive archival context. DadoCM instead envisions digital object as manifestations of that component, and should only carry the content, access and technical information.
+The Portland Common Data Model (PCDM)[^3] is a useful comparison. While Digital Asset Management Systems (DAMS) consider a “digital object” as descriptive record, DadoCM envisions archival components to take that role, thus maintaining its descriptive archival context. DadoCM instead envisions digital object as manifestations of that component, and should only carry the content, access and technical information.
 
 #### Diagram 3
 
@@ -203,7 +203,7 @@ DadoCM is intended to support these choices and enable archivists to leverage ag
 
 ### 6. IIIF Manifests as Digital Objects
 
-While DadoCM is system-agnostic, it strongly recommends using IIIF manifests to structure and provide access to digital objects whenever feasible. IIIF manifests are a proven way to deliver structured aggregations of digital materials in the form of digital objects. They contain content, metadata, alternative representations, and the internal relationships that allow us to navigate and make use of complex digital objects. While most repositories struggle to implement and maintain additional technology, since IIIF has been widely adopted, [check to see if your existing systems support IIIF](https://iiif.io/get-started/vendors/).
+While DadoCM is system-agnostic, it strongly recommends using IIIF manifests to structure and provide access to digital objects whenever feasible. IIIF manifests are a proven way to deliver structured aggregations of digital materials in the form of digital objects. They contain content, metadata, alternative representations, and the internal relationships that allow us to navigate and make use of complex digital objects. While most repositories struggle to implement and maintain additional technology, since IIIF has been widely adopted, many existing systems support IIIF.[^4]
 
 IIIF can meet many of our common needs for delivering aggregate digital objects. IIIF manifests support textual representations such as transcripts or captions and other supplementary content such as multiple representations of the same content. Archival access systems can leverage textual representations within manifests to support full-text search of digital objects alongside archival description.
 
@@ -251,7 +251,7 @@ The DadoCM benefits the user by providing a clearer understanding of the origin 
 
 By linking archival and digital objects, DadoCM preserves these relationships, allowing users to navigate between related materials and trace them back to their original record. Just as archivists describe records in meaningful aggregates—such as collections, series, or files—DadoCM maintains this structure, making it easier for researchers to discover additional relevant materials that might otherwise go unnoticed.
 
-Various user studies, including Coup (2021) have demonstrated that archivists’ use of inherited description \-- providing a graph of related nodes where relationships are meaningful and context is clear \-- are an extremely effective technology.[^2] Users almost always successfully find what they are looking for. Coup found that users are indeed *more* successful when description is provided in aggregate with contextual information than when many individual, more-granular descriptions are provided.
+Various user studies, including Coup (2021) have demonstrated that archivists’ use of inherited description \-- providing a graph of related nodes where relationships are meaningful and context is clear \-- are an extremely effective technology.[^5] Users almost always successfully find what they are looking for. Coup found that users are indeed *more* successful when description is provided in aggregate with contextual information than when many individual, more-granular descriptions are provided.
 
 The integration of archival and digital object data with DadoCM opens new possibilities for experimentation. Traditional paper finding aids envisioned a top-down approach, guiding users from collections down to individual items. However, DadoCM enables access systems to leverage archival description in more dynamic ways. By indexing data at multiple levels, discovery is no longer restricted to a hierarchical path—it can also be lateral or bottom-up, allowing users to find individual items through descriptions indexed from higher levels in the archival graph.
 
@@ -309,7 +309,7 @@ A name for the digital object. May be the title of the archival component the Di
 
 #### Action (required)
 
-Indicates the desired rendering action for the digital object. Recommended practice is to use a controlled vocabulary.
+Indicates the desired rendering action for the digital object. Recommended practice is to use a controlled vocabulary, such as valid values for the XLink `show` attribute.[^13]
 
 ##### Example vocabulary:
 
@@ -323,7 +323,7 @@ Identification of the general type of resource represented by the linked digital
 
 For complex digital objects, the Type value may describe the delivery resource rather than the underlying files. For example, a directory containing images, video, and text documents may be represented and delivered through a IIIF Collection, IIIF Manifest, or ZIP file, in which case the Type would identify the IIIF resource or ZIP rather than each individual file format.
 
-The use of a controlled vocabulary such as the [DCMI Type Vocabulary](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#section-7) or standard MIME types is strongly recommended for this element. DCMI Types offer a simpler range of types for access systems to implement while MIME types offer more precision. Implementations may also use locally defined controlled values when necessary to support specific delivery mechanisms.
+The use of a controlled vocabulary such as the DCMI Type Vocabulary[^12] or standard MIME types is strongly recommended for this element. DCMI Types offer a simpler range of types for access systems to implement while MIME types offer more precision. Implementations may also use locally defined controlled values when necessary to support specific delivery mechanisms.
 
 For IIIF manifests, it is recommended to use the [DCMI Type Collection](http://purl.org/dc/dcmitype/Collection) or if using MIME types, to specify them as JSON-LD documents and to use additional profiling to include the specific IIIF context URL. For example, the MIME type for a IIIF v3 Presentation API manifest would be:  
 `application/ld+json; profile="http://iiif.io/api/presentation/3/context.json"`.
@@ -332,7 +332,7 @@ For IIIF manifests, it is recommended to use the [DCMI Type Collection](http://p
 
 Information about any restrictions or conditions to accessing the digital object. Use of a controlled vocabulary or URI is required.
 
-Archival description rules such as in [DACS](https://saa-ts-dacs.github.io/) and [ISAD(G)](https://www.ica.org/resource/isadg-general-international-standard-archival-description-second-edition/) provide guidance to help us explain to users whether \-- and how \-- they can access archival materials. These rules apply equally to physical materials on the stacks and digital objects in our systems. It is always important to explain to users at the most relevant level of aggregation what is available to them and what barriers they may encounter to access.
+Archival description rules such as those in <abbr title="Describing Archives: A Content Standard">DACS</abbr>[^6] and <abbr title="General International Standard Archival Description">ISAD(G)</abbr>[^7] provide guidance to help us explain to users whether \-- and how \-- they can access archival materials. These rules apply equally to physical materials on the stacks and digital objects in our systems. It is always important to explain to users at the most relevant level of aggregation what is available to them and what barriers they may encounter to access.
 
 Access conditions may be defined at any level of archival description and inherited by subordinate archival components. **DadoCM does not require access conditions to be repeated for every digital object. However, the effective access conditions that apply to a digital object must be available in a machine-actionable form so that access systems can communicate, filter, and enforce those conditions.**
 
@@ -454,7 +454,7 @@ DadoCM follows archival description best practices that preserve archivists’ p
 
 This section provides recommendations on how to make productive use of legacy digital object metadata in archival systems. While duplication of descriptive metadata at the digital object level is often an unnecessary and time-consuming process, most archival repositories have existing item-level metadata attached to digital objects. Typically these adhere to Dublin Core (DC), Metadata Object Description Schema (MODS) or similar standards. Access systems should be able to handle and make use of this legacy description.
 
-Since DadoCM is extensible, implementers are able to include an additional field representing an ordered set of labeled values, such as a dictionary or JSON data structure. This approach is similar to the [IIIF Presentation API's metadata property](https://iiif.io/api/presentation/3.0/#31-descriptive-properties), which represents descriptive information as an ordered list of label/value pairs. Implementations can then nest additional DC or MODS namespaces containing legacy metadata, or just simply prefix fields with a string such as “dado\_” to avoid potential conflicts with DACS or ISAD(G) fields such as title. These fields can then be carried along with a digital object to an access system, which can still make use of this legacy description for discovery. Thus, if an archive's digital asset management system contains valuble descriptive metadata attached to digital objects, a IIIF manifest can pass this metadata to an archival component where and archives access system can continue to use it to support discovery, including search and faceting.
+Since DadoCM is extensible, implementers are able to include an additional field representing an ordered set of labeled values, such as a dictionary or JSON data structure. This approach is similar to the IIIF Presentation API's `metadata` property[^8], which represents descriptive information as an ordered list of label/value pairs. Implementations can then nest additional DC or MODS namespaces containing legacy metadata, or just simply prefix fields with a string such as “dado\_” to avoid potential conflicts with DACS or ISAD(G) fields such as title. These fields can then be carried along with a digital object to an access system, which can still make use of this legacy description for discovery. Thus, if an archive's digital asset management system contains valuble descriptive metadata attached to digital objects, a IIIF manifest can pass this metadata to an archival component where and archives access system can continue to use it to support discovery, including search and faceting.
 
 ## **Section 7\. Implementation Guidance for Archivists**
 
@@ -550,7 +550,7 @@ To align more closely with Principle 8, DACS should explicitly encourage archivi
 
 ### Encoded Archival Description (EAD)
 
-TS-EAS should consider adding clear and intuitive places for DadoCM fields in EAD4, particularly for the type and action fields. Similar to the DACS recommendations, EAD4 should aim to facilitate dual human- and machine-readable representations of many notes. This practice is already common for dates. Specifically, DadoCM envisions access systems requiring both human- and machine-readable Conditions Governing Access notes to effectively deliver digital materials
+<abbr title="Society of American Archivists Technical Subcommittee on Encoded Archival Standards">TS-EAS</abbr> should consider adding clear and intuitive places for DadoCM fields in EAD4, particularly for the type and action fields. Similar to the DACS recommendations, EAD4 should aim to facilitate dual human- and machine-readable representations of many notes. This practice is already common for dates. Specifically, DadoCM envisions access systems requiring both human- and machine-readable Conditions Governing Access notes to effectively deliver digital materials.
 
 ### ArchivesSpace and collection management systems
 
@@ -573,7 +573,7 @@ IIIF has many affordances for discovering and delivering digital objects, and it
 
 Archivists have a wide variety of digital materials to deliver. The IIIF Presentation API can provide structure for any type of digital content regardless of format, but current image viewers only support images, audio, and video in practice. For archivists to fully leverage IIIF, image viewers must provide accessible download links to other types of formats that they are unable to display.
 
-Archivists should provide access to aggregations of digital materials at the point they are self-describing. This often leads to complex structures for digital objects. For example, an archivist may want to describe a disk image or logical filesystem directory structure as a single digital object, as it may be a meaningful aggregation for users and the filesystem structure may be sufficiently self-describing. The IIIF Presentation API can support this using nested IIIF collections, but current image viewers only have minimal support for navigating IIIF collections. Multiple different repositories have experimented with this approach, including the [Swiss Social Archives](https://archival-iiif.github.io/), the [UK National Archives](https://tom-crane.medium.com/mapping-archives-to-digitised-objects-c10ae419bea3), and [Columbia University Libraries](https://dlc.library.columbia.edu/ifp/ldpd:504475) \- demonstrating a persistent need. Many repositories have been collecting disk images and logical file systems transfers but find it challenging to provide sustainable access to these materials. If IIIF image viewers could offer more intuitive navigation for nested IIIF collections, it would be a transformative breakthrough for archivists, empowering them to sustainably provide access to large portions of collections that are currently inaccessible.
+Archivists should provide access to aggregations of digital materials at the point they are self-describing. This often leads to complex structures for digital objects. For example, an archivist may want to describe a disk image or logical filesystem directory structure as a single digital object, as it may be a meaningful aggregation for users and the filesystem structure may be sufficiently self-describing. The IIIF Presentation API can support this using nested IIIF collections, but current image viewers only have minimal support for navigating IIIF collections. Multiple different repositories have experimented with this approach, including the Swiss Social Archives[^9], the UK National Archives[^10], and Columbia University Libraries[^11] \- demonstrating a persistent need. Many repositories have been collecting disk images and logical file systems transfers but find it challenging to provide sustainable access to these materials. If IIIF image viewers could offer more intuitive navigation for nested IIIF collections, it would be a transformative breakthrough for archivists, empowering them to sustainably provide access to large portions of collections that are currently inaccessible.
 
 <figure id="screenshot-columbia-mirador" aria-labelledby="screenshot-columbia-mirador-caption">
   <a href="img/ScreenshotColumbiaUniversityLibrariesMirador.png" aria-label="Open the image at full size">
@@ -938,25 +938,40 @@ While archivists should consider managing their digital objects with IIIF when f
 
 #### EAD2002 example encoding
 
-	<c02 level="file">
-	 <did>
-	  <unittitle>Estate and Legal Papers</unittitle>
-	  <unitdate type="inclusive" normal="1756">1756</unitdate>
-	  <unitdate type="inclusive" normal="1790/1877">1790-1877</unitdate>
-	  <accessrestrict type="human">
-		 <p>This material is unrestricted.</p>
-	  </accessrestrict>
-	  <accessrestrict type="machine">
-		 <p>https://www.wikidata.org/wiki/Q232932</p>
-	  </accessrestrict>
-	   <dao href="https://nyheritage.contentdm.oclc.org/digital/collection/p16694coll153/search/searchterm/MSS%20028.000.001/order/dateor/ad/asc" role="https://purl.org/dc/dcmitype/InteractiveResource">
-		<daodesc>
-		 <note type="action">link</note>
-		</daodesc>
-	   </dao>
-	 </did>
-	</c02>
+```xml
+<c02 level="file">
+  <did>
+    <unittitle>Estate and Legal Papers</unittitle>
+    <unitdate type="inclusive" normal="1756">1756</unitdate>
+    <unitdate type="inclusive" normal="1790/1877">1790-1877</unitdate>
+    <accessrestrict type="human">
+      <p>This material is unrestricted.</p>
+    </accessrestrict>
+    <accessrestrict type="machine">
+      <p>https://www.wikidata.org/wiki/Q232932</p>
+    </accessrestrict>
+    <dao href="https://nyheritage.contentdm.oclc.org/digital/collection/p16694coll153/search/searchterm/MSS%20028.000.001/order/dateor/ad/asc"
+      role="https://purl.org/dc/dcmitype/InteractiveResource">
+      <daodesc>
+        <note type="action">link</note>
+      </daodesc>
+    </dao>
+    </did>
+</c02>
+```
+
+## Appendix: References
 
 [^1]: Society of American Archivists, Technical Subcommittee on Describing Archives: A Content Standard (TS-DACS). Describing Archives: A Content Standard (DACS), Statement of Principles, Principles 2, 9, and 10. Santamaria, Daniel A. *Extensible Processing for Archives and Special Collections: Reducing Processing Backlogs* (Chicago: Neal-Schuman, 2015).
-[^2]: Coup, Betts (2021) "The Value of a Note: A Finding Aid Usability Study," *Journal of Contemporary Archival Studies*: Vol. 8, Article  https://elischolar.library.yale.edu/jcas/vol8/iss1/13
-
+[^2]: International Council on Archives Expert Group on Archival Description. 2023. *Records in Contexts Conceptual Model (RiC-CM).*(https://www.ica.org/ica-network/expert-groups/egad/records-in-contexts-conceptual-model/)
+[^3]: *Portland Common Data Model.* <https://pcdm.org/>
+[^4]: "Get Started: IIIF-Compliant Vendors and Software Providers." *International Image Interoperability Framework.* <https://iiif.io/get-started/vendors/>
+[^5]: Coup, Betts. 2021. "The Value of a Note: A Finding Aid Usability Study." *Journal of Contemporary Archival Studies* 8. <https://elischolar.library.yale.edu/jcas/vol8/iss1/13>
+[^6]: *Describing Archives: A Content Standard.* <https://saa-ts-dacs.github.io/>
+[^7]: International Council on Archives. 2000. *ISAD(G): General International Standard Archival Description.* Second Edition. <https://www.ica.org/resource/isadg-general-international-standard-archival-description-second-edition/>
+[^8]: International Image Interoperability Framework. 2020. *IIIF Presentation API 3.0: Descriptive Properties - `metadata`.* <https://iiif.io/api/presentation/3.0/#metadata>
+[^9]: *Archival IIIF.* <https://archival-iiif.github.io/>
+[^10]: Crane, Tom. 2020. "Mapping archives to digitised objects." *Medium.* <https://tom-crane.medium.com/mapping-archives-to-digitised-objects-c10ae419bea3>
+[^11]: Ford Foundation International Fellowship Program Archive. "Brazil." <https://dlc.library.columbia.edu/ifp/ldpd:504475>.
+[^12]: Dublin Core Metadata Initiative. 2020. *DCMI Metadata Terms: DCMI Type Vocabulary.* <https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#section-7>
+[^13]: W3C. 2010. *XML Linking Language (XLink) Version 1.1: `show` Attribute.* <https://www.w3.org/TR/xlink11/#show-att>
