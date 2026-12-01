@@ -641,6 +641,8 @@ Changes from [pre-release version](https://docs.google.com/document/d/1-mATld2FJ
 
 ## **Appendix: Examples**
 
+*This section is non-normative.*
+
 ### Embedded IIIF Manifest of digitized correspondence in ContentDM
 
 **Archival component relator:** https://findingaids.utc.edu/repositories/2/archival\_objects/231  
@@ -654,25 +656,28 @@ Changes from [pre-release version](https://docs.google.com/document/d/1-mATld2FJ
 
 #### EAD2002 example encoding
 
-	<c03 level="item">
-	 <did>
-	  <unittitle>Return J. Meigs correspondence with Henry Dearborn</unittitle>
-	  <unitdate normal="1803-01-17">1803 January 17</unitdate>
-	  <accessrestrict type="human">
-		 <p>This material is unrestricted.</p>
-	  </accessrestrict>
-	  <accessrestrict type="machine">
-		 <p>https://www.wikidata.org/wiki/Q232932</p>
-	  </accessrestrict>
-	  <dao href="https://digital-collections.library.utc.edu/iiif/2/p16877coll7:0/manifest.json" role="application/ld+json; profile='http://iiif.io/api/presentation/3/context.json'">
-	   <daodesc>
-		<note type="action">embed</note>
-	   </daodesc>
-	  </dao>
-	 </did>
-	</c03>
+```xml
+<c03 level="item">
+  <did>
+    <unittitle>Return J. Meigs correspondence with Henry Dearborn</unittitle>
+    <unitdate normal="1803-01-17">1803 January 17</unitdate>
+    <accessrestrict type="human">
+      <p>This material is unrestricted.</p>
+    </accessrestrict>
+    <accessrestrict type="machine">
+      <p>https://www.wikidata.org/wiki/Q232932</p>
+    </accessrestrict>
+    <dao href="https://digital-collections.library.utc.edu/iiif/2/p16877coll7:0/manifest.json"
+      role="application/ld+json;profile='http://iiif.io/api/presentation/3/context.json'">
+      <daodesc>
+        <note type="action">embed</note>
+      </daodesc>
+    </dao>
+  </did>
+</c03>
+```
 
-***Limitations of this encoding:** Descriptive metadata can only be rendered with a \<list type=”deflist”\>*
+***Limitations of this encoding:** Descriptive metadata can only be rendered with a `<list type="deflist">`*
 
 #### ArchivesSpace example encoding
 
@@ -696,25 +701,28 @@ Changes from [pre-release version](https://docs.google.com/document/d/1-mATld2FJ
 
 #### EAD2002 example encoding
 
-	<c03 level="item">
-	 <did>
-	  <unittitle>Spanish-American War: 23rd Separate Company Photo Album</unittitle>
-	  <unitdate type="inclusive" normal="1889/1890">1889-1890</unitdate>
-	  <accessrestrict type="human">
-		 <p>This material is unrestricted.</p>
-	  </accessrestrict>
-	  <accessrestrict type="machine">
-		 <p>https://www.wikidata.org/wiki/Q232932</p>
-	  </accessrestrict>
-	   <dao href="https://nyheritage.contentdm.oclc.org/digital/collection/haal/id/3603/rec/1" role="http://purl.org/dc/dcmitype/StillImage">
-		<daodesc>
-		 <note type="action">link</note>
-		</daodesc>
-	   </dao>
-	 </did>
-	</c03>
+```xml
+<c03 level="item">
+  <did>
+    <unittitle>Spanish-American War: 23rd Separate Company Photo Album</unittitle>
+    <unitdate type="inclusive" normal="1889/1890">1889-1890</unitdate>
+    <accessrestrict type="human">
+      <p>This material is unrestricted.</p>
+    </accessrestrict>
+    <accessrestrict type="machine">
+      <p>https://www.wikidata.org/wiki/Q232932</p>
+    </accessrestrict>
+    <dao href="https://nyheritage.contentdm.oclc.org/digital/collection/haal/id/3603/rec/1"
+      role="http://purl.org/dc/dcmitype/StillImage">
+      <daodesc>
+        <note type="action">link</note>
+      </daodesc>
+    </dao>
+  </did>
+</c03>
+```
 
-***Limitations of this encoding:** Descriptive metadata can only be rendered with a \<list type=”deflist”\>*
+***Limitations of this encoding:** Descriptive metadata can only be rendered with a `<list type="deflist">`*
 
 #### ArchivesSpace Example
 
@@ -722,7 +730,7 @@ Changes from [pre-release version](https://docs.google.com/document/d/1-mATld2FJ
   <img src="img/ArchivesSpaceexampleencoding_linkedphotoalbum.png" width="839" height="1231" alt="Screenshot from Archivesspace with a Conditions Governing Access note with content: &quot;open&quot;."/>
 </a>
 
-***Limitations of this implementation:** Uses the ArchivesSpace XLink fields with values onLoad and new to denote “link”.*
+***Limitations of this implementation:** Uses the ArchivesSpace XLink fields with values onLoad and new to denote "link".*
 
 ### Restricted Born-digital Catalog and Promotional Artwork 
 
@@ -737,23 +745,29 @@ Changes from [pre-release version](https://docs.google.com/document/d/1-mATld2FJ
 
 #### EAD2002 example encoding
 
-	<c03 level="item">
-	 <did>
-	  <unittitle>Catalog and Promotional Artwork</unittitle>
-	  <unitdate normal="2019">2019</unitdate>
-	  <accessrestrict type="human">
-		 <p>This material is open to members of the university community. A University login is required for public access until January 2030.</p>
-	  </accessrestrict>
-	  <accessrestrict type="machine">
-		 <p>http://iiif.io/api/auth/1/login</p>
-	  </accessrestrict>
-	  <dao href="https://www.example.org/iiif/3/mss299/3242/manifest.json" role="application/ld+json; profile='http://iiif.io/api/presentation/3/context.json'">
-	   <daodesc>
-		<note type="action">embed</note>
-	   </daodesc>
-	  </dao>
-	 </did>
-	</c03>
+```xml
+<c03 level="item">
+  <did>
+    <unittitle>Catalog and Promotional Artwork</unittitle>
+    <unitdate normal="2019">2019</unitdate>
+    <accessrestrict type="human">
+      <p>
+        This material is open to members of the university community. A
+        University login is required for public access until January 2030.
+      </p>
+    </accessrestrict>
+    <accessrestrict type="machine">
+      <p>http://iiif.io/api/auth/1/login</p>
+    </accessrestrict>
+    <dao href="https://www.example.org/iiif/3/mss299/3242/manifest.json"
+      role="application/ld+json; profile='http://iiif.io/api/presentation/3/context.json'">
+      <daodesc>
+        <note type="action">embed</note>
+      </daodesc>
+    </dao>
+  </did>
+</c03>
+```
 
 #### ArchivesSpace example encoding
 
@@ -765,27 +779,28 @@ Changes from [pre-release version](https://docs.google.com/document/d/1-mATld2FJ
   <img src="img/ArchivesSpaceexampleencoding_conditionsgoverningaccess.png" width="870" height="640" alt="An ArchivesSpace screenshot showing a structured Conditions Governing Access note. This uses the Label for the URI and uses the restriction end date and the text subnote for human readable description."/>
 </a>
 
-
-	{
-		"jsonmodel_type": "note_multipart",
-		"persistent_id": "ba11fffc862a9771aafbe7627f35f2ed",
-		"label": "http://iiif.io/api/auth/1/login",
-		"type": "accessrestrict",
-		"rights_restriction": {
-			"end": "2030-01-01",
-			"local_access_restriction_type": [
-				"RestrictedSpecColl"
-			]
-		},
-		"subnotes": [
-			{
-				"jsonmodel_type": "note_text",
-				"content": "This material is open to members of the university community. A University login is required for public access until January 2030.",
-				"publish": true
-			}
-		],
-		"publish": true
-	}
+```json
+{
+  "jsonmodel_type": "note_multipart",
+  "persistent_id": "ba11fffc862a9771aafbe7627f35f2ed",
+  "label": "http://iiif.io/api/auth/1/login",
+  "type": "accessrestrict",
+  "rights_restriction": {
+    "end": "2030-01-01",
+    "local_access_restriction_type": [
+      "RestrictedSpecColl"
+    ]
+  },
+  "subnotes": [
+    {
+      "jsonmodel_type": "note_text",
+      "content": "This material is open to members of the university community. A University login is required for public access until January 2030.",
+      "publish": true
+    }
+  ],
+  "publish": true
+}
+```
 
 ***Limitations of this implementation:** Title and Identifier are required, leading to duplicate data. The title duplicates the title of the archival object and the identifier duplicates the file version File URI. This also uses the XLink Show Attribute for the action and the File Format Version for the type, both of which are insufficient. Also, while ArchiveSpace does support structured Conditions Governing Access notes, it allow allows Conditions Governing Access notes to be applied to digital object records and these cannot be structured which may cause confusion. The Label field also is the best place to store a machine-readable URI which may not be sufficient.*
 
@@ -795,13 +810,13 @@ This is a [generic version of a spreadsheet](https://docs.google.com/spreadsheet
 
 This implementation includes a set of additional fields for each archival component:
 
-* dao_link  
-* dao_title  
-* link_coverage  
-* action  
-* type
+* `dao_link`
+* `dao_title`
+* `link_coverage`
+* `action`
+* `type`
 
-This implementation will support IIIF manifests linked with the “embed” action and “http://purl.org/dc/dcmitype/Collection” type, or links to digital content with the “link” action and dao\_title as the human-readable link text.
+This implementation will support IIIF manifests linked with the "embed" action and "http://purl.org/dc/dcmitype/Collection" type, or links to digital content with the "link" action and `dao_title` as the human-readable link text.
 
 <a href="img/EmpireADCspreadsheet.png" aria-label="Open the image at full size">
   <img src="img/EmpireADCspreadsheet.png" width="1583" height="546" alt="Screenshot of the example EmpireADC spreadsheet implementation of DadoCM."/>
@@ -824,93 +839,89 @@ A working example of an embeded WARC [can be seen here](https://archives.albany.
 
 #### EAD2002 example encoding
 
-	<c03 level="item">
-	 <did>
-	  <unittitle>50th Anniversary collection (University of California, Irvine)</unittitle>
-	  <unitdate type="inclusive" normal="2014/2004">2014-2004</unitdate>
-	  <accessrestrict type="human">
-		 <p>This material is unrestricted.</p>
-	  </accessrestrict>
-	  <accessrestrict type="machine">
-		 <p>https://www.wikidata.org/wiki/Q232932</p>
-	  </accessrestrict>
-	   <dao href="https://www.example.org/crawl/3603" role="application/warc">
-		<daodesc>
-		 <note type="action">embed</note>
-		</daodesc>
-	   </dao>
-	 </did>
-	</c03>
+```xml
+<c03 level="item">
+  <did>
+    <unittitle>50th Anniversary collection (University of California, Irvine)</unittitle>
+    <unitdate type="inclusive" normal="2014/2004">2014-2004</unitdate>
+    <accessrestrict type="human">
+      <p>This material is unrestricted.</p>
+    </accessrestrict>
+    <accessrestrict type="machine">
+      <p>https://www.wikidata.org/wiki/Q232932</p>
+    </accessrestrict>
+    <dao href="https://www.example.org/crawl/3603" role="application/warc">
+      <daodesc>
+        <note type="action">embed</note>
+      </daodesc>
+    </dao>
+  </did>
+</c03>
+```
 
-***Limitations of this encoding:** Descriptive metadata can only be rendered with a \<list type=”deflist”\>*
+***Limitations of this encoding:** Descriptive metadata can only be rendered with a `<list type="deflist">`*
 
-### description harvester digital object model implementation
+### `description_harvester` digital object model implementation
 
-[Description\_harvester](https://github.com/UAlbanyArchives/description_harvester) is a draft command line utility for managing archival data in ArcLight. It contains a minimal JSON data model for managing the data harvested from EAD or ArchivesSpace, ensuring that data is consistent before sending it to ArcLight for indexing.
+[`description_harvester`](https://github.com/UAlbanyArchives/description_harvester) is a draft command line utility for managing archival data in ArcLight. It contains a minimal JSON data model for managing the data harvested from EAD or ArchivesSpace, ensuring that data is consistent before sending it to ArcLight for indexing.
 
-This implementation interprets how to best employ DadoCM locally. It names the representative sample file as thumbnail\_href for more technical specificity. In addition to the human readable conditions governing access note in the archival description, this implementation also requires an access\_condition field for machine actionable access information managed at the digital object level. Similarly, this also includes a rights\_statement field which would be a Creative Commons or RightsStatements.org URI, stored in IIIF manifests and duplicated here. This is a local addition to DadoCM for technical reasons, as it prevents ArcLight from having to parse the IIIF manifest an additional time to display the correct rights statement.
+This implementation interprets how to best employ DadoCM locally. It names the representative sample file as `thumbnail_href` for more technical specificity. In addition to the human readable conditions governing access note in the archival description, this implementation also requires an `access_condition` field for machine actionable access information managed at the digital object level. Similarly, this also includes a `rights_statement` field which would be a Creative Commons or RightsStatements.org URI, stored in IIIF manifests and duplicated here. This is a local addition to DadoCM for technical reasons, as it prevents ArcLight from having to parse the IIIF manifest an additional time to display the correct rights statement.
 
 Additionally, in this example we have legacy digital object level descriptive metadata. While these records are no longer being created, we would like to send these fields to ArcLight for display and faceting. These open label and value pairs will be stored in IIIF manifests, but also duplicated here for technical reasons.
 
-	class DigitalObject(models.Base):
-		identifier = fields.StringField(required=True)
-		label = fields.StringField()
-		action = fields.StringField(required=True)
-		type = fields.StringField(required=True)
-		access_condition = fields.StringField(required=True)
-		thumbnail_href = fields.StringField()
-		rights_statement = fields.StringField()
-		metadata = fields.ListField(dict)
+```python
+class DigitalObject(models.Base):
+  identifier = fields.StringField(required=True)
+  label = fields.StringField()
+  action = fields.StringField(required=True)
+  type = fields.StringField(required=True)
+  access_condition = fields.StringField(required=True)
+  thumbnail_href = fields.StringField()
+  rights_statement = fields.StringField()
+  metadata = fields.ListField(dict)
+```
 
 #### description harvester digital object model validation
 
-**identifier:** An accessible URL to a digital object or IIIF manifest  
-**label:** (optional) A short, human-readable name, useful for link actions.  
-**action**: Defines how the object is presented. Must be `embed`, `link`, or `none`.  
-**type:** A subset of DCMI Type URI:
-
-* Collection (for embedded IIIF manifests)  
-* InteractiveResource (for embedded web archives)  
-* MovingImage  
-* Sound  
-* StillImage  
-* Text
-
-**access\_condition:** Must be `open` or `limited`.  
-**thumbnail\_url**: (optional) must be a valid URL.  
-**rights\_statement:** (optional) must be a rightsstatements.org or Creative Commons URI.  
-**metadata**: A structured list of key-value pairs that allows digital object-level metadata fields to be displayed and/or faceted in ArcLight. Must be have a “dado\_” prefix of the following set:
-
-* dado\_title  
-* dado\_legacy\_id  
-* dado\_subject (must use controlled vocabulary)  
-* dado\_description  
-* dado\_processing\_activity
+| Field | Required or Optional | Description |
+| :---- | :---- | :---- |
+| `identifier` | Required | An accessible URL to a digital object or IIIF manifest. |
+| `label` | *Optional* | A short, human-readable name, useful for link actions. |
+| `action` | Required | Defines how the object is presented. Must be `embed`, `link`, or `none`. |
+| `type` | Required | A subset of DCMI Type URI: `Collection` (for embedded IIIF manifests), `InteractiveResource` (for embedded web archives), `MovingImage`, `Sound`, `StillImage`, `Text`. |
+| `access_condition` | Required | Must be `open` or `limited`. |
+| `thumbnail_href` | *Optional* | Must be a valid URL. |
+| `rights_statement` | *Optional* | Must be a rightsstatements.org or Creative Commons URI. |
+| `metadata` | *Optional* | A structured list of key-value pairs that allows digital object-level metadata fields to be displayed and/or faceted in ArcLight. Must have a `dado_` prefix of the following set: `dado_title`, `dado_legacy_id`, `dado_subject` (must use controlled vocabulary), `dado_description`, `dado_processing_activity`. |
 
 ##### Valid digital object record
 
-	identifier: "a03b44df60b3506876a8b95720017246"
-	action: "embed"
-	type: "http://purl.org/dc/dcmitype/Collection"
-	thumbnail_href: "https://media.archives.albany.edu/ua598/a03b44df60b/thumbnail.jpg"
-	access_condition: "open"
-	metadata:
-		- dado_title: "Students study in Hawley Library"
-		- dado_legacy_id: "ks65hk04p"
-		- dado_subject: ["Buildings, Downtown Campus", "Buildings, Hawley Hall"] 
+```
+identifier: "a03b44df60b3506876a8b95720017246"
+action: "embed"
+type: "http://purl.org/dc/dcmitype/Collection"
+thumbnail_href: "https://media.archives.albany.edu/ua598/a03b44df60b/thumbnail.jpg"
+access_condition: "open"
+metadata:
+  - dado_title: "Students study in Hawley Library"
+  - dado_legacy_id: "ks65hk04p"
+  - dado_subject: ["Buildings, Downtown Campus", "Buildings, Hawley Hall"]
+```
 
 ##### Invalid digital object record
 
-	identifier: "e61a187694b4a4ee1941cc7c62328d6a"
-	action: "link"
-	type: "http://purl.org/dc/dcmitype/StillImage"
-	thumbnail_href: "https://media.archives.albany.edu/apap199/e61a187694b/thumbnail.jpg"
-	access_condition: "open"
-	metadata:
-		- dado_title: "University at Albany's Downtown campus"
-		- dado_legacy_id: "np193w49q"
-		- dado_subject: "Buildings, Downtown Campus" # ❌ Must be a list
-		- dado_invalid_field: "Value" # ❌ Not an allowed metadata field
+```
+identifier: "e61a187694b4a4ee1941cc7c62328d6a"
+action: "link"
+type: "http://purl.org/dc/dcmitype/StillImage"
+thumbnail_href: "https://media.archives.albany.edu/apap199/e61a187694b/thumbnail.jpg"
+access_condition: "open"
+metadata:
+  - dado_title: "University at Albany's Downtown campus"
+  - dado_legacy_id: "np193w49q"
+  - dado_subject: "Buildings, Downtown Campus" # ❌ Must be a list
+  - dado_invalid_field: "Value" # ❌ Not an allowed metadata field
+```
 
 ### Linking out to a webpage or search results page
 
