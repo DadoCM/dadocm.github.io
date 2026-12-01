@@ -136,7 +136,7 @@ Yet, since archival components can be aggregates, digital objects can be a manif
 
 This sets a clear distinction between the archival component, which carries descriptive metadata, and the digital object which is concerned with the technical challenges of structuring and delivering digital content. This simplicity also supports usability by allowing an archival component, digital object record, and digital object to be easily collapsed into one view for users.
 
-The Portland Common Data Model (PCDM)[^3] is a useful comparison. While Digital Asset Management Systems (DAMS) consider a “digital object” as descriptive record, DadoCM envisions archival components to take that role, thus maintaining its descriptive archival context. DadoCM instead envisions digital object as manifestations of that component, and should only carry the content, access and technical information.
+The Portland Common Data Model (PCDM)[^3] is a useful comparison. While Digital Asset Management Systems (DAMS) consider a "digital object" as descriptive record, DadoCM envisions archival components to take that role, thus maintaining its descriptive archival context. DadoCM instead envisions digital object as manifestations of that component, and should only carry the content, access and technical information.
 
 #### Diagram 3
 
@@ -301,11 +301,11 @@ The identifier of the archival component to which the digital object is related.
 
 An identifier representing the digital object.  Each digital object may have only one identifier.
 
-Implementers may consider using the Archival component relator as the identifier or if a separate digital object identifier is necessary. For example, an ArchivesSpace URI or ref\_id for an archival component could also serve as the digital object identifier.
+Implementers may consider using the Archival component relator as the identifier or if a separate digital object identifier is necessary. For example, an ArchivesSpace URI or `ref_id` for an archival component could also serve as the digital object identifier.
 
 #### Identifier label (optional)
 
-A name for the digital object. May be the title of the archival component the Digital Object is linked to or some descriptive label. This is useful for “link” actions that need human readable text for a link.
+A name for the digital object. May be the title of the archival component the Digital Object is linked to or some descriptive label. This is useful for "link" actions that need human readable text for a link.
 
 #### Action (required)
 
@@ -319,7 +319,7 @@ Indicates the desired rendering action for the digital object. Recommended pract
 
 #### Type (required)
 
-Identification of the general type of resource represented by the linked digital object. This value is primarily intended to support access and delivery by indicating what viewer, renderer, or access mechanism should be used. It is not necessarily intended to describe all files or formats represented by the archival component. For example, a single archival component may contain many file formats, yet be delivered through a single IIIF manifest or collection resource. Type typically informs what tool or method should be used for “embed” or other type specific rendering actions.
+Identification of the general type of resource represented by the linked digital object. This value is primarily intended to support access and delivery by indicating what viewer, renderer, or access mechanism should be used. It is not necessarily intended to describe all files or formats represented by the archival component. For example, a single archival component may contain many file formats, yet be delivered through a single IIIF manifest or collection resource. Type typically informs what tool or method should be used for "embed" or other type specific rendering actions.
 
 For complex digital objects, the Type value may describe the delivery resource rather than the underlying files. For example, a directory containing images, video, and text documents may be represented and delivered through a IIIF Collection, IIIF Manifest, or ZIP file, in which case the Type would identify the IIIF resource or ZIP rather than each individual file format.
 
@@ -374,11 +374,11 @@ DadoCM should provide multiple advantages to both users and archivists as a much
 
 ### Coverage: The Part of A Component Problem
 
-In a situation where a researcher requests a handful of photographs to be digitized from an entire envelope of photographs (described in a single archival component as “Mardi Gras 1988,” having a total of 36 snapshots in the envelope, for instance), it may have been the practice to only scan the four photos requested, and then email them to the researcher or describe them individually in a digital library system. In this new model, we encourage archivists to go ahead and digitize all 36 images for sustainable long-term access \-- and to store them all together, associated with the existing description of “Mardi Gras 1988,” and linked from the finding aid. While the archivist is always empowered to extend the finding aid to add lower, item-level descriptions of each photograph to avoid digitizing all images if the situation warrants it, typically no additional description is necessary since the images in this example were successfully found and requested. In cases where digitizing the entire archival component is not feasible, the archivist can still digitize portions of the component to enable immediate use without making these scans available for future use.
+In a situation where a researcher requests a handful of photographs to be digitized from an entire envelope of photographs (described in a single archival component as "Mardi Gras 1988," having a total of 36 snapshots in the envelope, for instance), it may have been the practice to only scan the four photos requested, and then email them to the researcher or describe them individually in a digital library system. In this new model, we encourage archivists to go ahead and digitize all 36 images for sustainable long-term access \-- and to store them all together, associated with the existing description of "Mardi Gras 1988," and linked from the finding aid. While the archivist is always empowered to extend the finding aid to add lower, item-level descriptions of each photograph to avoid digitizing all images if the situation warrants it, typically no additional description is necessary since the images in this example were successfully found and requested. In cases where digitizing the entire archival component is not feasible, the archivist can still digitize portions of the component to enable immediate use without making these scans available for future use.
 
 While this practice risks increasing data volumes and exacerbating emissions that contribute to climate change, increases should be marginal and the additional data is necessary to ensure it is manageable to maintain digitized materials for ongoing use. Archivists should also make informed judgements that weigh the advantages of access, the value of the material, and the total costs of ongoing maintenance when choosing to digitize an entire component for long term use or just a portion for short-term access.
 
-It is important to be able to serve researchers the enormous body of materials that have already been digitized and described, where this model may not have been used. In some cases, our digital library systems may just have a portion of many archival components. For the purposes of accommodating legacy assets, it is possible, in this case, to associate the four digitized photos with the component that describes 36 photos. In this case, it is important to note the description of the archival component that the digital object’s coverage is only part of what is being described, such as not using the ArchivesSpace “Make Representative” feature.
+It is important to be able to serve researchers the enormous body of materials that have already been digitized and described, where this model may not have been used. In some cases, our digital library systems may just have a portion of many archival components. For the purposes of accommodating legacy assets, it is possible, in this case, to associate the four digitized photos with the component that describes 36 photos. In this case, it is important to note the description of the archival component that the digital object’s coverage is only part of what is being described, such as not using the ArchivesSpace "Make Representative" feature.
 
 ### Handling Multiple Digital Objects Per Component
 
@@ -454,7 +454,7 @@ DadoCM follows archival description best practices that preserve archivists’ p
 
 This section provides recommendations on how to make productive use of legacy digital object metadata in archival systems. While duplication of descriptive metadata at the digital object level is often an unnecessary and time-consuming process, most archival repositories have existing item-level metadata attached to digital objects. Typically these adhere to Dublin Core (DC), Metadata Object Description Schema (MODS) or similar standards. Access systems should be able to handle and make use of this legacy description.
 
-Since DadoCM is extensible, implementers are able to include an additional field representing an ordered set of labeled values, such as a dictionary or JSON data structure. This approach is similar to the IIIF Presentation API's `metadata` property[^8], which represents descriptive information as an ordered list of label/value pairs. Implementations can then nest additional DC or MODS namespaces containing legacy metadata, or just simply prefix fields with a string such as “dado\_” to avoid potential conflicts with DACS or ISAD(G) fields such as title. These fields can then be carried along with a digital object to an access system, which can still make use of this legacy description for discovery. Thus, if an archive's digital asset management system contains valuble descriptive metadata attached to digital objects, a IIIF manifest can pass this metadata to an archival component where and archives access system can continue to use it to support discovery, including search and faceting.
+Since DadoCM is extensible, implementers are able to include an additional field representing an ordered set of labeled values, such as a dictionary or JSON data structure. This approach is similar to the IIIF Presentation API's `metadata` property[^8], which represents descriptive information as an ordered list of label/value pairs. Implementations can then nest additional DC or MODS namespaces containing legacy metadata, or just simply prefix fields with a string such as `dado_` to avoid potential conflicts with DACS or ISAD(G) fields such as title. These fields can then be carried along with a digital object to an access system, which can still make use of this legacy description for discovery. Thus, if an archive's digital asset management system contains valuble descriptive metadata attached to digital objects, a IIIF manifest can pass this metadata to an archival component where and archives access system can continue to use it to support discovery, including search and faceting.
 
 ## **Section 7\. Implementation Guidance for Archivists**
 
@@ -544,7 +544,7 @@ Archivists have many of the tools they currently need to implement DadoCM to bet
 
 DadoCM considers Conditions Governing Access notes and machine-actionable access data for digital objects as semantically equivalent. When incorporating digital objects into archival description, archivists should provide multiple representations of these notes for both human and machine consumption.
 
-Traditionally, archival descriptive notes have been written for human readers. While DACS Principle 8 states that “Archivists must understand the ways that their data can be consumed by a broad range of users, including people and machines,” the standard itself does not provide guidance on this, and all examples in DACS are designed for human interpretation. This is true even for dates, even though archivists routinely maintain both human- and machine-readable date formats.
+Traditionally, archival descriptive notes have been written for human readers. While DACS Principle 8 states that "Archivists must understand the ways that their data can be consumed by a broad range of users, including people and machines," the standard itself does not provide guidance on this, and all examples in DACS are designed for human interpretation. This is true even for dates, even though archivists routinely maintain both human- and machine-readable date formats.
 
 To align more closely with Principle 8, DACS should explicitly encourage archivists to provide both human- and machine-readable notes when appropriate. Additionally, it should include examples of machine-readable notes, particularly for Date, Conditions Governing Access, and Conditions Governing Use This clarification would promote better data practices and help guide implementers in managing access data more efficiently.
 
@@ -609,9 +609,9 @@ Changes from [pre-release version](https://docs.google.com/document/d/1-mATld2FJ
 * Added text to the Digital Object and Digital Object Record [Definitions](#section-2-definitions) to clarify how DadoCM handles both concepts.
   * Informed by comment in the prerelease GoogleDoc
 * Clarified the [Type element](https://archives.albany.edu/static/dadocm/#type-required) may describe the delivery method more so than the content.
-  * Informed by community feedback action item 5 "Redefine or clarify “type” term"
+  * Informed by community feedback action item 5 "Redefine or clarify "type" term"
 * Added language clarifying the [Conditions Governing Access element](https://archives.albany.edu/static/dadocm/#conditions-governing-access-required) can be inherited from archival components
-  * Informed by community feedback action item 5 "Redefine or clarify the “conditions governing access” term and explain its inherited nature/individual nature compared to the finding aid"
+  * Informed by community feedback action item 5 "Redefine or clarify the "conditions governing access" term and explain its inherited nature/individual nature compared to the finding aid"
 * Elevated [Legacy Concerns](#section-6-legacy-concerns) to Section 6
   * Added a framing section to [Legacy Concerns](#section-6-legacy-concerns) to acknowledge that this significant shift in practice and will take time to adapt in most cases.
     * Informed by community feedback action item 1 "Better define how DadoCM affects (or doesn’t affect) legacy environments"
@@ -621,13 +621,13 @@ Changes from [pre-release version](https://docs.google.com/document/d/1-mATld2FJ
 * Removed guidance on how to handle specific conflicts between archival components and legacy digital object descriptive metadata.
   * Informed by comment in the prerelease GoogleDoc
 * Added additional clarifying guidance to [Core Principle 5](#5-describe-and-provide-access-to-aggregations-of-digital-materials-at-the-point-where-they-are-self-describing):
-  * Informed by community feedback action item 1, "Clarify “sufficient description" is based on an archivist’s professional judgement."
+  * Informed by community feedback action item 1, "Clarify "sufficient description" is based on an archivist’s professional judgement."
 * Clarified language for handling [Existing Digital Object Metadata](#existing-digital-object-level-descriptive-metadata)
   * Informed by community feedback action item 1, "Clarify how ‘digital object specific metadata’ does not contradict the finding aid."
 * Removed recommendation that archivists consider image compression more aggressively to mitigate data increases.
   * Informed by community feedback action item 2 as off-topic.
 * Added clarifying text in [IIIF Manifests as Digital Objects](#6-iiif-manifests-as-digital-objects)
-  * Informed by community feedback action item 9, "Guidance for “containerizing” series of digital files."
+  * Informed by community feedback action item 9, "Guidance for "containerizing" series of digital files."
 * Rewrote [Focus on Access over Management and Preservation](#focus-on-access-over-management-and-preservation) section to clarify how DadoCM perceives digital object management and preservation information, and why scoping that out ensures it applies to both born-digital and digitized materials.
   * Added [Diagram 1](#diagram-1) showing different options for management and preservation of digital objects alongside DadoCM
   * Informed by comments in the prerelease GoogleDoc and community feedback action item 6 "Better define how the 1 to 1 principle relates to the distinction between access and preservation copies"
