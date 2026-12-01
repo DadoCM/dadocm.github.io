@@ -360,7 +360,7 @@ A stand-in or representative content for the digital object for usability or for
 | **Conditions Governing Access** | Required | • `https://vocab.example.org/access/open` <br/>• `https://vocab.example.org/access/login` <br/>• `https://vocab.example.org/access/closed` <br/>• `http://iiif.io/api/auth/1/login` |
 | **Representative Sample** | *Optional* | • `https://www.example.org/do/pk02cv45j/thumbnail.jpg` |
 
-## **Section 6: Legacy Concerns**
+## **Section 6\. Legacy Concerns**
 
 1. Don't panic about legacy data, this will take time.
 2. Don't make the problem worse.
@@ -456,7 +456,7 @@ This section provides recommendations on how to make productive use of legacy di
 
 Since DadoCM is extensible, implementers are able to include an additional field representing an ordered set of labeled values, such as a dictionary or JSON data structure. This approach is similar to the [IIIF Presentation API's metadata property](https://iiif.io/api/presentation/3.0/#31-descriptive-properties), which represents descriptive information as an ordered list of label/value pairs. Implementations can then nest additional DC or MODS namespaces containing legacy metadata, or just simply prefix fields with a string such as “dado\_” to avoid potential conflicts with DACS or ISAD(G) fields such as title. These fields can then be carried along with a digital object to an access system, which can still make use of this legacy description for discovery. Thus, if an archive's digital asset management system contains valuble descriptive metadata attached to digital objects, a IIIF manifest can pass this metadata to an archival component where and archives access system can continue to use it to support discovery, including search and faceting.
 
-## **Section 7: Implementation Guidance for Archivists**
+## **Section 7\. Implementation Guidance for Archivists**
 
 For many archivists, implementing DadoCM may seem daunting—especially for those without strong technology support or whose repositories rely on systems that don’t seem to immediately align with DadoCM’s approach. Implementing DadoCM is primarily a change in practice rather than systems. Archivists can take small, achievable steps to both better manage digital materials now while ensuring their work remains future-proof and able to further leverage DadoCM as the systems environment evolves.
 
@@ -585,7 +585,7 @@ Archivists should provide access to aggregations of digital materials at the poi
   </figcaption>
 </figure>
 
-## **Section 9: Conclusion**
+## **Section 9\. Conclusion**
 
 Archivists have long struggled to manage digital materials using consensus best practices like aggregate and iterative description. Most digital access systems were not designed with these archival principles in mind, forcing repositories into inefficient, duplicative workflows just to meet basic user needs. Archivists often have no choice but to try to describe digital materials item by item, inevitably only covering a small portion and leaving vast portions of their digital collections under-described and inaccessible—practices that would be unthinkable for physical collections. As the archival record becomes increasingly digital-first, this untenable reality risks not only failing users but also undermining how repositories are resourced and supported Over time, this marginalizes archivists, limiting their ability to provide timely access to digital materials and consigning them to only their traditional work in limited, and often manual, ways.
 
