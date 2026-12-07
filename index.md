@@ -350,7 +350,9 @@ A stand-in or representative content for the digital object for usability or for
 
 ### Table of fields with examples
 
-| Semantic Unit | Required or Optional | Examples |
+Each bullet in the Examples column represents a distinct example value for that semantic unit.
+
+| Semantic Unit | Required or Optional | Example Values |
 | :---- | :---- | :---- |
 | **Archival Component Relator** | Required | • `/repositories/2/archival_objects/26805` <br/>• `21bee7e46eda3f8ae11f01f344c11f0a` <br/>• `5f4cc70b-44f0-4a99-a50d-96a0b8ce14e5` |
 | **Identifier**  | Required | • `26805` <br/>• `21bee7e46eda3f8ae11f01f344c11f0a` <br/>• `w3763s750` |
