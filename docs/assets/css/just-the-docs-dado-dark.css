@@ -2001,7 +2001,9 @@ img.logo_img { height: 60px; }
 
 #diagram-2-graph { background-color: white; padding: 2rem; }
 
-#diagram-3-pcdm { width: 100%; padding: 4rem; background-color: white; }
+#diagram-3-pcdm { width: 100%; padding: 4rem !important; background-color: white; }
+
+@media (min-width: 768px) { #diagram-3-pcdm { margin-left: 3rem; } }
 
 #diagram-3-dadocm { width: 100%; padding: 4rem; background-color: white; }
 
